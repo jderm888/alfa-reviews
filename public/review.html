@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Your Experience - Alfa Insurance</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f1724 0%, #1a2744 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 36px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1a2744;
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: #2563eb; }
+    .subtitle {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .greeting {
+      font-size: 20px;
+      color: #1e293b;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .prompt {
+      color: #64748b;
+      font-size: 15px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .star {
+      font-size: 44px;
+      cursor: pointer;
+      color: #d1d5db;
+      transition: color 0.15s, transform 0.15s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .star:hover, .star.active { color: #f59e0b; transform: scale(1.15); }
+    .star.active { transform: scale(1.1); }
+    textarea {
+      width: 100%;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 100px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+      color: #1e293b;
+    }
+    textarea:focus { outline: none; border-color: #2563eb; }
+    textarea::placeholder { color: #94a3b8; }
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .thank-you { display: none; }
+    .thank-you h2 { color: #1e293b; font-size: 24px; margin-bottom: 10px; }
+    .thank-you p { color: #64748b; font-size: 15px; line-height: 1.6; }
+    .thank-you .checkmark {
+      font-size: 56px;
+      margin-bottom: 16px;
+    }
+    .already-done h2 { color: #1e293b; font-size: 22px; margin-bottom: 10px; }
+    .already-done p { color: #64748b; }
+    .agent-info {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .agent-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .agent-detail { text-align: left; }
+    .agent-name { font-weight: 600; color: #1e293b; font-size: 15px; }
+    .agent-role { color: #64748b; font-size: 13px; }
+    .error { color: #ef4444; font-size: 14px; margin-bottom: 12px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Review Form -->
+    <div id="review-form">
+      <div class="logo"><span>Alfa</span> Insurance</div>
+      <div class="subtitle">Your feedback helps us serve you better</div>
+
+      <div class="greeting" id="greeting">Hi there!</div>
+      <div class="prompt">How was your experience working with Megan Lacey to get your policy set up?</div>
+
+      <div class="stars" id="stars">
+        <span class="star" data-value="1">&#9733;</span>
+        <span class="star" data-value="2">&#9733;</span>
+        <span class="star" data-value="3">&#9733;</span>
+        <span class="star" data-value="4">&#9733;</span>
+        <span class="star" data-value="5">&#9733;</span>
+      </div>
+
+      <textarea id="comment" placeholder="Tell us about your experience (optional)..."></textarea>
+
+      <div class="error" id="error"></div>
+
+      <button class="btn" id="submit-btn" disabled>Submit Review</button>
+
+      <div class="agent-info">
+        <div class="agent-avatar">M</div>
+        <div class="agent-detail">
+          <div class="agent-name">Megan Lacey</div>
+          <div class="agent-role">Insurance Agent, Alfa Insurance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thank You (internal) -->
+    <div class="thank-you" id="thank-internal">
+      <div class="checkmark">&#10024;</div>
+      <h2>Thank You!</h2>
+      <p>Your feedback means everything to us. We appreciate you taking the time to share your thoughts and we'll use it to improve our service.</p>
+      <div class="agent-info">
+        <div class="agent-avatar">M</div>
+        <div class="agent-detail">
+          <div class="agent-name">Megan Lacey</div>
+          <div class="agent-role">Insurance Agent, Alfa Insurance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thank You (google redirect) -->
+    <div class="thank-you" id="thank-google">
+      <div class="checkmark">&#127775;</div>
+      <h2>We're So Glad!</h2>
+      <p>Thank you for the amazing rating! We'd love it if you could share your experience on Google too &mdash; it really helps others find great insurance.</p>
+      <p style="margin-top: 16px;"><a href="#" id="google-link" class="btn" style="display:inline-block; text-decoration:none; padding:14px 32px;">Leave a Google Review</a></p>
+      <div class="agent-info" style="margin-top:24px;">
+        <div class="agent-avatar">M</div>
+        <div class="agent-detail">
+          <div class="agent-name">Megan Lacey</div>
+          <div class="agent-role">Insurance Agent, Alfa Insurance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Already Done -->
+    <div class="thank-you already-done" id="already-done">
+      <div class="checkmark">&#9989;</div>
+      <h2>Already Submitted</h2>
+      <p>You've already left your review. Thank you!</p>
+    </div>
+  </div>
+
+  <script>
+    const token = window.location.pathname.split('/review/')[1];
+    let selectedStars = 0;
+
+    // Load review request
+    fetch(`/api/review/${token}`)
+      .then(r => r.json())
+      .then(data => {
+        if (data.completed) {
+          document.getElementById('review-form').style.display = 'none';
+          document.getElementById('already-done').style.display = 'block';
+          return;
+        }
+        if (data.client_name) {
+          const first = data.client_name.split(' ')[0];
+          document.getElementById('greeting').textContent = `Hi ${first}!`;
+        }
+      })
+      .catch(() => {});
+
+    // Star selection
+    document.querySelectorAll('.star').forEach(star => {
+      star.addEventListener('click', () => {
+        selectedStars = parseInt(star.dataset.value);
+        document.querySelectorAll('.star').forEach((s, i) => {
+          s.classList.toggle('active', i < selectedStars);
+        });
+        document.getElementById('submit-btn').disabled = false;
+      });
+
+      star.addEventListener('mouseenter', () => {
+        const val = parseInt(star.dataset.value);
+        document.querySelectorAll('.star').forEach((s, i) => {
+          s.style.color = i < val ? '#f59e0b' : '#d1d5db';
+        });
+      });
+    });
+
+    document.getElementById('stars').addEventListener('mouseleave', () => {
+      document.querySelectorAll('.star').forEach((s, i) => {
+        s.style.color = i < selectedStars ? '#f59e0b' : '#d1d5db';
+      });
+    });
+
+    // Submit
+    document.getElementById('submit-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      try {
+        const res = await fetch(`/api/review/${token}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ stars: selectedStars, comment: document.getElementById('comment').value })
+        });
+        const data = await res.json();
+
+        document.getElementById('review-form').style.display = 'none';
+
+        if (data.routed_to === 'google') {
+          document.getElementById('google-link').href = data.redirect;
+          document.getElementById('thank-google').style.display = 'block';
+        } else {
+          document.getElementById('thank-internal').style.display = 'block';
+        }
+      } catch (e) {
+        document.getElementById('error').textContent = 'Something went wrong. Please try again.';
+        document.getElementById('error').style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Submit Review';
+      }
+    });
+  </script>
+</body>
+</html>
